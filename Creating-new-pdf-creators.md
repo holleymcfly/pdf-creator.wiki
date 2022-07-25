@@ -17,3 +17,12 @@ The pdf-creator can also add a footer that consists of a line and some text, for
 String date = new SimpleDateFormat("EEEEE dd. MMMMM yyyy, HH:mm:ss").format(new Date());
 PdfCreator pdfCreator = new PdfCreatorBuilder().withFooter(date, footerFont).build();
 ```
+
+### Setting more than one option
+Of course, you can concatenate the options using the PdfCreatorBuilder:
+```
+PdfCreator pdfCreator = new PdfCreatorBuilder()
+    .withHeader("The header text", headerFont)
+    .withFooter(date, footerFont)
+    .build();
+```
