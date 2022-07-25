@@ -50,3 +50,7 @@ cell = new PdfTableCell(new PdfTableCellPosition(2, 2), "Cell 2/2 with a little 
 table.addCell(cell);
 pdfCreator.addTable(table);
 ```
+
+This code will create this table:
+
+[[https://github.com/holleymcfly/pdf-creator/blob/master/documentation_images/example_table01.jpg|example_table01.jpg]]
