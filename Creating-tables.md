@@ -7,9 +7,24 @@ Also, if the cell / table row doesn't fit on the current page, the complete row 
 If the cell is so small that not even one word fits into it, the word will be split up (as much characters of the word as possible will be put into the line).
 
 ### Creating a table
-As a first step, you have to create the table object, passing the font, the width and the number of columns:
+As a first step, you have to create the table object.
+
+#### All columns with equal width
+If all of your columns shall have the same width, you can simple pass the total width of the table and the number of columns:
 ```
 PdfTable table = new PdfTable(font, 400, 4);
+```
+
+#### Specific column widths
+If the widths of the columns shall not be equal, specify the sizes of the columns:
+```
+LinkedList<Integer> columWidths = new LinkedList<>();
+columWidths.add(80);
+columWidths.add(150);
+columWidths.add(70);
+columWidths.add(100);
+    	
+PdfTable table = new PdfTable(font, columWidths);
 ```
 
 ### Adding cells
