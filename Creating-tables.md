@@ -28,6 +28,7 @@ PdfTable table = new PdfTable(font, columWidths);
 ```
 
 ### Adding cells
+#### Basic
 Then you add single cells with text content to the table. When creating a cell, you have to set the position of the cell in the table. For this, pdf-creator uses the class `PdfTableCellPosition`, with the row and column as attributes. Note that row and column start both at number 1.
 ```
 PdfTableCell cell = new PdfTableCell(new PdfTableCellPosition(1, 1), "Text content of the cell");
@@ -44,6 +45,14 @@ PdfTableCell cell = new PdfTableCell(new PdfTableCellPosition(1, 1), "Text conte
 ```
 
 Adding cells to the table doesn't have to be in a specific order.
+
+#### Cells with colspan
+A cell can also have a colspan, i.e. it covers more than one column in this particular row. To configure a cell with a colspan, use this constructor for the TableCellPosition:
+```
+PdfTableCellPosition position = new PdfTableCellPosition(1, 1, 2);
+PdfTableCell cell = new PdfTableCell(position, "This cell covers the first two columns of the table.");
+```
+Note that if you have configured the cell as shown in this example, you can't add a table cell at position (1, 2), as this cell is also part of the cell (1, 1) with colspan 2.
 
 ## Example
 ```
