@@ -25,7 +25,7 @@ As the height of the new line depends on the font size, the font has to be passe
 ### Add text in different styles in one paragraph
 It is also possible to add text in one paragraph, whereas only a part of the text has a different style:
 ```
-PdfFont contentFont = new PdfFontBuilder().withFont(new PDType1Font(Standard14Fonts.FontName.TIMES_ROMAN)).withSize(12).build();
+PdfFont contentFont = new PdfFontBuilder().build();
 PdfFont contentFontBold = new PdfFontBuilder().withFont(new PDType1Font(Standard14Fonts.FontName.TIMES_BOLD)).withSize(18).build();
 
 LinkedList<PdfFormattedText> text = new LinkedList<>();
