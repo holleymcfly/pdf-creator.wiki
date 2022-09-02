@@ -5,3 +5,5 @@
 [[Adding text]]
 
 [[Creating tables]]
+
+[[Creating colors]]
