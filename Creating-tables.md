@@ -56,8 +56,8 @@ Note that if you have configured the cell as shown in this example, you can't ad
 
 ## Example
 ```
-PdfFont font = new PdfFont(new PDType1Font(Standard14Fonts.FontName.TIMES_ROMAN), 12);
-PdfFont anotherFont = new PdfFont(new PDType1Font(Standard14Fonts.FontName.COURIER_BOLD), 10);
+PdfFont font = new PdfFontBuilder().withFont(new PDType1Font(Standard14Fonts.FontName.TIMES_ROMAN)).build();
+PdfFont anotherFont = new PdfFontBuilder().withFont(new PDType1Font(Standard14Fonts.FontName.COURIER_BOLD)).withSize(10).build();
 
 PdfTable table = new PdfTable(font, 300, 3);
 PdfTableCell cell = new PdfTableCell(new PdfTableCellPosition(1, 1), "Cell 1/1");
