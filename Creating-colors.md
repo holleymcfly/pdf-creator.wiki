@@ -12,3 +12,9 @@ This method is very easy to use and very readable. But there are only some prede
 PdfColor color = PdfColorBuilder.createPdfColor(0.2f,0.9f,0.2f,0.1f);
 ```
 This method takes the values for the intensity (as percent between 0 and 1) of the colors cyan, magenta, yellow and black.
+
+### Creating a Color using RGB values
+```
+PdfColor color = PdfColorBuilder.createPdfColor(147, 20, 253);
+```
+This method takes the values for the red, green and blue colors in a range from 0 to 255.
