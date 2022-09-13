@@ -31,7 +31,10 @@ PdfTable table = new PdfTable(font, columWidths);
 #### Basic
 Then you add single cells with text content to the table. When creating a cell, you have to set the position of the cell in the table. For this, pdf-creator uses the class `PdfTableCellPosition`, with the row and column as attributes. Note that row and column start both at number 1.
 ```
-PdfTableCell cell = new PdfTableCell(new PdfTableCellPosition(1, 1), "Text content of the cell");
+PdfTableCell cell = new PdfTableCellBuilder()
+                      .withPosition(new PdfTableCellPosition(1, 1))
+                      .withContent("Text content of the cell")
+                      .build();
 ```
 
 Don't forget to add the cell to the table:
@@ -41,7 +44,11 @@ table.addCell(cell);
 
 If a cell shall use another font than the one passed to the table, you can specify the font separate when creating the cell:
 ```
-PdfTableCell cell = new PdfTableCell(new PdfTableCellPosition(1, 1), "Text content of the cell", font);
+PdfTableCell cell = new PdfTableCellBuilder()
+                      .withPosition(new PdfTableCellPosition(1, 1))
+                      .withContent("Text content of the cell")
+                      .withFont(font)
+                      .build();
 ```
 
 Adding cells to the table doesn't have to be in a specific order.
@@ -50,9 +57,22 @@ Adding cells to the table doesn't have to be in a specific order.
 A cell can also have a colspan, i.e. it covers more than one column in this particular row. To configure a cell with a colspan, use this constructor for the TableCellPosition:
 ```
 PdfTableCellPosition position = new PdfTableCellPosition(1, 1, 2);
-PdfTableCell cell = new PdfTableCell(position, "This cell covers the first two columns of the table.");
+PdfTableCell cell = new PdfTableCellBuilder()
+                      .withPosition(position)
+                      .withContent("This cell covers the first two columns of the table.")
+                      .build();
 ```
 Note that if you have configured the cell as shown in this example, you can't add a table cell at position (1, 2), as this cell is also part of the cell (1, 1) with colspan 2.
+
+#### Background colors in cells
+To give a cell a background color, simple pass it to the `PdfTableCellBuilder`:
+```
+PdfTableCell cell = new PdfTableCellBuilder()
+                      .withPosition(new PdfTableCellPosition(1, 1))
+                      .withContent("Some text")
+                      .withBackgroundColor(new PdfColorBuilder.createPdfColor(Color.RED))
+                      .build();
+```
 
 ## Example
 ```
@@ -60,17 +80,36 @@ PdfFont font = new PdfFontBuilder().build();
 PdfFont anotherFont = new PdfFontBuilder().withFont(new PDType1Font(Standard14Fonts.FontName.COURIER_BOLD)).withSize(10).build();
 
 PdfTable table = new PdfTable(font, 300, 3);
-PdfTableCell cell = new PdfTableCell(new PdfTableCellPosition(1, 1), "Cell 1/1");
+PdfTableCell cell = new PdfTableCellBuilder()
+                      .withPosition(new PdfTableCellPosition(1, 1))
+                      .withContent("Cell 1/1")
+                      .build();
 table.addCell(cell);
-cell = new PdfTableCell(new PdfTableCellPosition(1, 2), "Cell 1/2");
+cell = new PdfTableCellBuilder()
+         .withPosition(new PdfTableCellPosition(1, 2))
+         .withContent("Cell 1/2")
+         .build();
 table.addCell(cell);
-cell = new PdfTableCell(new PdfTableCellPosition(2, 3), "Cell 2/3");
+cell = new PdfTableCellBuilder()
+         .withPosition(new PdfTableCellPosition(2, 3))
+         .withContent("Cell 2/3")
+         .build();
 table.addCell(cell);
-cell = new PdfTableCell(new PdfTableCellPosition(1, 3), "Cell 1/3");
+cell = new PdfTableCellBuilder()
+         .withPosition(new PdfTableCellPosition(1, 3))
+         .withContent("Cell 1/3")
+         .build();
 table.addCell(cell);
-cell = new PdfTableCell(new PdfTableCellPosition(2, 1), "Cell 2/1", anotherFont);
+cell = new PdfTableCellBuilder()
+         .withPosition(new PdfTableCellPosition(2, 1))
+         .withContent("Cell 2/1")
+         .withFont(anotherFont)
+         .build();
 table.addCell(cell);
-cell = new PdfTableCell(new PdfTableCellPosition(2, 2), "Cell 2/2 with a little bit more text that doesn't fit in the cell.");
+cell = new PdfTableCellBuilder()
+         .withPosition(new PdfTableCellPosition(2, 2)
+         .withContent("Cell 2/2 with a little bit more text that doesn't fit in the cell.")
+         .build();
 table.addCell(cell);
 pdfCreator.addTable(table);
 ```
