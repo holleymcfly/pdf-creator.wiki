@@ -1,5 +1,7 @@
 [[Creating new pdf-creators]]
 
+[[Sizes and margins]]
+
 [[Handling fonts]]
 
 [[Adding text]]
