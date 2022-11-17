@@ -77,7 +77,7 @@ PdfTableCell cell = new PdfTableCellBuilder()
 ## Example
 ```
 PdfFont font = new PdfFontBuilder().build();
-PdfFont anotherFont = new PdfFontBuilder().withFont(new PDType1Font(Standard14Fonts.FontName.COURIER_BOLD)).withSize(10).build();
+PdfFont anotherFont = new PdfFontBuilder().withFont(PDType1Font.COURIER_BOLD).withSize(10).build();
 
 PdfTable table = new PdfTable(font, 300, 3);
 PdfTableCell cell = new PdfTableCellBuilder()
