@@ -5,7 +5,7 @@ Currently, an image can be added into the document if it's saved on the local fi
 pdfCreator.addImage("C:/Temp/Checkbox.jpg");
 ```
 This method will use the actual size of the given image.
-If the image shall be set in a particular size, this method can be used:
+If the image shall be set in a particular size, the following method can be used:
 ```
 int width = 150;
 int height = 250;
