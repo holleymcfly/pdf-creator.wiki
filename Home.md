@@ -9,3 +9,5 @@
 [[Creating tables]]
 
 [[Creating colors]]
+
+[[Adding images]]
