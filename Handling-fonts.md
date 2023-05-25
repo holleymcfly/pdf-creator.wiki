@@ -2,7 +2,7 @@ The pdf-creator needs the font that shall be used for the next or current item t
 The font is of type `PdfFont` that contains the font type, its size and its color. A `PdfFont` can be created using the PdfFontBuilder like this:
 ```
 PdfFont font = new PdfFontBuilder()
-   .withFont(PDType1Font.TIMES_ROMAN)
+   .withFont(Standard14Fonts.FontName.TIMES_ROMAN)
    .withSize(12)
    .withColor(PdfColorBuilder.createPdfColor(Color.BLUE))
    .build();
